@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#167c5a" />
+  <title>Habitly — Build better days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">✓</div>
+        <div><strong>Habitly</strong><span>Small steps, big change</span></div>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span>Overview</button>
+        <button class="nav-link" data-view="habits"><span>◌</span>My habits</button>
+        <button class="nav-link" data-view="analytics"><span>◒</span>Analytics</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="mini-quote"><span>“</span><p>Consistency is the quiet engine of change.</p></div>
+        <button class="help-link" id="resetData"><span>↺</span> Reset demo data</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="openSidebar" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageTitle">Overview</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="todayButton" aria-label="Go to today" title="Go to today">⌁</button>
+          <div class="avatar">TV</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="dashboardView">
+          <div class="hero-row">
+            <div><p class="eyebrow" id="greeting">GOOD MORNING</p><h1>Make today count, <span>Tharika.</span></h1><p class="subtle" id="todayLabel"></p></div>
+            <button class="primary-button" id="addHabitButton"><span>＋</span> Add habit</button>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="dashboard-grid">
+            <section class="card focus-card">
+              <div class="section-heading"><div><p class="eyebrow">TODAY'S FOCUS</p><h2>Your daily rhythm</h2></div><span class="date-pill" id="focusDate"></span></div>
+              <div class="focus-progress"><div class="ring" id="progressRing"><div><strong id="ringPercent">0%</strong><span>complete</span></div></div><div class="focus-copy"><strong id="focusHeadline">A fresh start.</strong><p id="focusMessage">Complete a habit to begin your momentum.</p><div class="progress-line"><span id="progressBar"></span></div><small id="progressSummary">0 of 0 habits completed</small></div></div>
+              <div class="habit-list" id="todayHabitList"></div>
+            </section>
+            <section class="card calendar-card">
+              <div class="section-heading"><div><p class="eyebrow">CONSISTENCY</p><h2 id="calendarMonth"></h2></div><div class="calendar-nav"><button class="icon-button" id="prevMonth" aria-label="Previous month">‹</button><button class="icon-button" id="nextMonth" aria-label="Next month">›</button></div></div>
+              <div class="weekday-row"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+              <div class="calendar-legend"><span><i class="legend-dot complete"></i>Completed</span><span><i class="legend-dot partial"></i>In progress</span><span><i class="legend-dot"></i>No activity</span></div>
+            </section>
+          </div>
+
+          <section class="card recent-card"><div class="section-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>All habits</h2></div><button class="text-button" data-view-target="habits">Manage habits <span>→</span></button></div><div class="habit-table" id="habitTable"></div></section>
+        </section>
+
+        <section class="view" id="habitsView">
+          <div class="hero-row"><div><p class="eyebrow">YOUR ROUTINE</p><h1>My <span>habits.</span></h1><p class="subtle">Create a rhythm that feels good to return to.</p></div><button class="primary-button" id="addHabitButton2"><span>＋</span> Add habit</button></div>
+          <div class="filter-row"><div class="filter-pills" id="filterPills"><button class="filter-pill active" data-filter="All">All habits</button><button class="filter-pill" data-filter="Health">Health</button><button class="filter-pill" data-filter="Fitness">Fitness</button><button class="filter-pill" data-filter="Study">Study</button><button class="filter-pill" data-filter="Personal">Personal</button></div><span class="subtle" id="habitCountLabel"></span></div>
+          <div class="habits-page-grid" id="habitsPageGrid"></div>
+        </section>
+
+        <section class="view" id="analyticsView">
+          <div class="hero-row"><div><p class="eyebrow">INSIGHTS</p><h1>See your <span>momentum.</span></h1><p class="subtle">A little reflection helps good habits stick.</p></div><div class="date-pill">Last 7 days</div></div>
+          <div class="analytics-grid" id="analyticsGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✓</span><div><strong>Nice work!</strong><small id="toastText">Habit completed.</small></div></div>
+
+  <dialog class="habit-dialog" id="habitDialog"><form method="dialog" id="habitForm"><div class="dialog-header"><div><p class="eyebrow" id="dialogEyebrow">NEW HABIT</p><h2 id="dialogTitle">Add a habit</h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="Close dialog">×</button></div><input type="hidden" id="habitId" /><label>Habit name<input id="habitName" required maxlength="40" placeholder="e.g. Read for 20 minutes" /></label><div class="form-row"><label>Category<select id="habitCategory"><option>Health</option><option>Fitness</option><option>Study</option><option>Personal</option></select></label><label>Color<select id="habitColor"><option value="mint">Mint</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="orange">Orange</option></select></label></div><label>Pick an icon<div class="emoji-picker" id="emojiPicker"><button type="button" data-emoji="🧘">🧘</button><button type="button" data-emoji="💧">💧</button><button type="button" data-emoji="📚">📚</button><button type="button" data-emoji="🏃">🏃</button><button type="button" data-emoji="✍️">✍️</button><button type="button" data-emoji="🥗">🥗</button><button type="button" data-emoji="🧹">🧹</button><button type="button" data-emoji="🎨">🎨</button><button type="button" data-emoji="😴">😴</button></div></label><div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save habit</button></div></form></dialog>
+  <dialog class="confirm-dialog" id="confirmDialog"><div class="confirm-icon">!</div><h2>Delete this habit?</h2><p>This will remove the habit and its completion history. This action cannot be undone.</p><div class="dialog-actions"><button class="secondary-button" id="cancelDelete">Keep habit</button><button class="danger-button" id="confirmDelete">Delete habit</button></div></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
